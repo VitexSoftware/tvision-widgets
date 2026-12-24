@@ -1,5 +1,7 @@
 #include "tvwidgets/layout.h"
 
+#include "background.h"
+
 #include <algorithm>
 
 namespace tvw {
@@ -29,7 +31,12 @@ std::vector<int> distribute(int total, const std::vector<Slot> &slots,
     return sizes;
 }
 
-GridLayout::GridLayout(const TRect &bounds) : TabGroup(bounds) {}
+GridLayout::GridLayout(const TRect &bounds) : TabGroup(bounds)
+{
+    // Inserted first, so it stays behind all the cells.
+    background_ = new Background(getExtent());
+    insert(background_);
+}
 
 void GridLayout::add(TView *view, int row, int column, int columnSpan)
 {
@@ -82,6 +89,7 @@ void GridLayout::relayout()
     const std::vector<int> widths = distribute(size.x, columns_, columnSpacing_);
     const std::vector<int> heights = distribute(size.y, rows, rowSpacing_);
 
+    background_->setBounds(getExtent());
     for (const Cell &c : cells_) {
         int x = 0, y = 0, width = 0;
         for (int i = 0; i < c.column; ++i)

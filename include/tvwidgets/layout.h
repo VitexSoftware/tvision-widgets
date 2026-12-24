@@ -39,6 +39,7 @@ private:
         TView *view;
         int row, column, span, height;
     };
+    TView *background_ = nullptr; // paints the gaps between the cells
     std::vector<Cell> cells_;
     std::vector<Slot> columns_, rows_;
     std::map<int, Slot> fixedRows_;

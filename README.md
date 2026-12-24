@@ -15,6 +15,64 @@ terminal applications: C++17, UTF-8 `std::string` texts, keyboard and mouse.
 | `ScrollArea` | QScrollArea |
 | `HBox`, `VBox`, `GridLayout`, `FormLayout` | Qt layouts |
 
+## Screenshots
+
+Taken from the gallery (`examples/gallery`, Czech labels) with the default
+Turbo Vision palette.
+
+| | |
+|---|---|
+| ![Form dialog](docs/screenshots/form.png) | ![More widgets](docs/screenshots/more.png) |
+
+### ComboBox
+
+![ComboBox with its list open](docs/screenshots/combobox.png)
+
+### EditableComboBox
+
+Filters while typing; the items here come from a provider function.
+
+![EditableComboBox filtering records](docs/screenshots/editablecombobox.png)
+
+### SpinBox, DoubleSpinBox
+
+![SpinBox and DoubleSpinBox](docs/screenshots/spinbox.png)
+
+### DateEdit with Calendar
+
+`TimeEdit` is visible in the second dialog above.
+
+![DateEdit with the calendar popup](docs/screenshots/dateedit.png)
+
+### PasswordLine, SearchLine
+
+![PasswordLine and SearchLine](docs/screenshots/lineedit.png)
+
+### DropDownButton, Button
+
+![DropDownButton with its menu, next to two buttons](docs/screenshots/dropdownbutton.png)
+
+### Context menu
+
+![Context menu of a line edit](docs/screenshots/contextmenu.png)
+
+### GroupBox, CheckBox, CheckList
+
+![GroupBox with a CheckBox and a CheckList](docs/screenshots/checks.png)
+
+### ProgressBar
+
+Determinate and indeterminate.
+
+![Two progress bars](docs/screenshots/progressbar.png)
+
+`ScrollArea` is the scrolling part of the first dialog; `FormLayout` and `HBox`
+arrange the fields and buttons of the second one.
+
+To regenerate the images after a change, build and run
+`python3 docs/screenshots.py build` (needs `tmux`, `python3-pil`,
+`fonts-dejavu` and the `cs_CZ.UTF-8` locale).
+
 ## Use
 
 ```cmake

@@ -231,6 +231,9 @@ TEST_F(Widgets, FormLayoutFollowsResize)
     form->changeBounds(wider);
     EXPECT_EQ(name->size.x, 50 - 6);
     EXPECT_EQ(form->current, name);
+    // The rearmost child paints the whole layout, gaps included.
+    EXPECT_EQ(form->last->size, form->size);
+    EXPECT_FALSE(form->last->options & ofSelectable);
 }
 
 TEST_F(Widgets, TabWalksNestedBoxes)
