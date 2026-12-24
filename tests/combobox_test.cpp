@@ -133,3 +133,53 @@ TEST_F(Form, ProviderGetsQuery)
     EXPECT_EQ(box->text(), "Record 7");
     EXPECT_EQ(box->currentData(), "7");
 }
+
+// Plain sfFocused would drive the hardware cursor, which a test has none of.
+static void loseFocus(TView *view) { view->setState(sfFocused | sfDragging, False); }
+
+TEST_F(Form, RestrictedTextRevertsOnEnter)
+{
+    auto *box = editable();
+    box->allowCustomText = false;
+    box->setText("Plzeň", "2");
+    int reported = 0;
+    box->onChange = [&] { ++reported; };
+    Screen::send(box, Screen::key(kbBack));
+    EXPECT_EQ(box->currentData(), "");
+    Screen::send(box, Screen::key(kbEnter));
+    EXPECT_EQ(box->text(), "Plzeň");
+    EXPECT_EQ(box->currentData(), "2");
+    EXPECT_EQ(reported, 2);
+}
+
+TEST_F(Form, RestrictedTextRevertsOnFocusLoss)
+{
+    auto *box = editable();
+    box->allowCustomText = false;
+    box->setText("Brno", "3");
+    Screen::send(box, Screen::key(kbBack));
+    loseFocus(box);
+    EXPECT_EQ(box->text(), "Brno");
+    EXPECT_EQ(box->currentData(), "3");
+}
+
+TEST_F(Form, EmptiedRestrictedFieldStaysEmpty)
+{
+    auto *box = editable();
+    box->allowCustomText = false;
+    box->setText("A", "1");
+    Screen::send(box, Screen::key(kbBack));
+    loseFocus(box);
+    EXPECT_EQ(box->text(), "");
+    EXPECT_EQ(box->currentData(), "");
+}
+
+TEST_F(Form, CustomTextSurvivesFocusLoss)
+{
+    auto *box = editable();
+    box->setText("Brno", "3");
+    Screen::send(box, Screen::key(kbBack));
+    loseFocus(box);
+    EXPECT_EQ(box->text(), "Brn");
+    EXPECT_EQ(box->currentData(), "");
+}

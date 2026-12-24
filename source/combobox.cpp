@@ -408,6 +408,26 @@ void EditableComboBox::setText(const std::string &text,
 {
     chosenData_ = itemData;
     putText(*this, text);
+    keptText_ = data;
+    keptData_ = itemData;
+    edited_ = false;
+}
+
+void EditableComboBox::revert()
+{
+    if (allowCustomText || !edited_ || data[0] == '\0')
+        return;
+    const std::string text = keptText_, itemData = keptData_;
+    setText(text, itemData);
+    changed();
+}
+
+void EditableComboBox::setState(ushort aState, Boolean enable)
+{
+    TInputLine::setState(aState, enable);
+    // The drop-down takes the focus too; that is not leaving the field.
+    if ((aState & sfFocused) && !enable && !opening_)
+        revert();
 }
 
 void EditableComboBox::changed()
@@ -446,7 +466,9 @@ void EditableComboBox::open(const std::string *typed)
     else
         popup->start(before);
 
+    opening_ = true;
     const bool accepted = popup->exec() == cmOK;
+    opening_ = false;
     popup->flush();
     std::string text = before;
     std::string itemData = chosenData_;
@@ -463,9 +485,11 @@ void EditableComboBox::open(const std::string *typed)
     TObject::destroy(popup);
 
     const bool differs = text != before || itemData != chosenData_;
-    setText(text, itemData);
-    if (differs)
+    // An untouched text keeps its "edited in place" state.
+    if (differs) {
+        setText(text, itemData);
         changed();
+    }
 }
 
 void EditableComboBox::draw()
@@ -495,6 +519,8 @@ void EditableComboBox::handleEvent(TEvent &event)
         open();
         return;
     }
+    if (event.what == evKeyDown && event.keyDown.keyCode == kbEnter)
+        revert(); // left to the dialog's default button
     const bool typing = event.what == evKeyDown && printable(event);
     const std::string before = data;
     TInputLine::handleEvent(event);
@@ -506,6 +532,7 @@ void EditableComboBox::handleEvent(TEvent &event)
         open(&typed);
     } else {
         chosenData_.clear();
+        edited_ = true;
         changed();
     }
 }

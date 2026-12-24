@@ -72,18 +72,25 @@ public:
 
     void draw() override;
     void handleEvent(TEvent &event) override;
+    void setState(ushort aState, Boolean enable) override;
 
     std::function<void()> onChange;
+    // When false, a text edited in place (e.g. by Backspace) is replaced by
+    // the last chosen one on Enter or focus loss. An emptied field stays empty.
     bool allowCustomText = true;
     int maxVisibleItems = 10;
 
 private:
     void changed();
+    void revert();
 
     std::vector<Item> items_;
     Provider provider_;
     int delayMs_ = 250;
     std::string chosenData_;
+    std::string keptText_, keptData_; // last value set or chosen
+    bool edited_ = false;
+    bool opening_ = false;
 };
 
 } // namespace tvw
