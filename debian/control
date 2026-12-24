@@ -1,0 +1,51 @@
+Source: tvision-widgets
+Section: libdevel
+Priority: optional
+Maintainer: Vítězslav Dvořák <info@vitexsoftware.cz>
+Build-Depends:
+ debhelper-compat (= 13),
+ cmake,
+ gettext,
+ libgtest-dev <!nocheck>,
+ libtvision-dev,
+ libncurses-dev,
+ libgpm-dev,
+Standards-Version: 4.7.0
+Homepage: https://github.com/VitexSoftware/tvision-widgets
+Rules-Requires-Root: no
+
+Package: libtvision-widgets-dev
+Architecture: any
+Multi-Arch: same
+Depends:
+ ${misc:Depends},
+ libtvision-dev,
+ tvision-widgets-l10n (= ${source:Version}),
+Description: Qt-like widgets for Turbo Vision (development files)
+ Combo boxes, popups, spin boxes, date and time editors, check lists,
+ progress bars, scroll areas and layouts for Turbo Vision applications.
+ .
+ This package ships the static library, the headers, the CMake package
+ configuration and the pkg-config file.
+
+Package: tvision-widgets-l10n
+Section: localization
+Architecture: all
+Multi-Arch: foreign
+Depends:
+ ${misc:Depends},
+Description: translations of the Turbo Vision widget library
+ Runtime translations of the few texts built into tvision-widgets. The
+ library is linked statically, so applications using it depend on this
+ package.
+
+Package: tvision-widgets-demo
+Section: utils
+Architecture: any
+Depends:
+ ${misc:Depends},
+ ${shlibs:Depends},
+ tvision-widgets-l10n (= ${source:Version}),
+Description: gallery of the Turbo Vision widget library
+ A terminal program showing every widget of tvision-widgets. Run it as
+ tvwidgets-gallery.

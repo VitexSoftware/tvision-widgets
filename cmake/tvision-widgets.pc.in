@@ -1,0 +1,10 @@
+prefix=@CMAKE_INSTALL_PREFIX@
+libdir=@CMAKE_INSTALL_FULL_LIBDIR@
+includedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@
+
+Name: tvision-widgets
+Description: Qt-like widgets for Turbo Vision
+Version: @PROJECT_VERSION@
+Requires: tvision
+Libs: -L${libdir} -ltvwidgets
+Cflags: -I${includedir}

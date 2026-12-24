@@ -1,0 +1,12 @@
+find_package(GTest REQUIRED)
+include(GoogleTest)
+
+add_executable(tvwidgets-test
+    combobox_test.cpp
+    popup_test.cpp
+    scrollarea_test.cpp
+    widgets_test.cpp
+)
+target_link_libraries(tvwidgets-test PRIVATE tvwidgets GTest::gtest_main)
+target_compile_options(tvwidgets-test PRIVATE -Wall -Wextra)
+gtest_discover_tests(tvwidgets-test)

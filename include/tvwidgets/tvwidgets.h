@@ -1,0 +1,18 @@
+#pragma once
+
+#include "tvwidgets/combobox.h"
+#include "tvwidgets/commands.h"
+#include "tvwidgets/listmodel.h"
+#include "tvwidgets/listview.h"
+#include "tvwidgets/popup.h"
+#include "tvwidgets/scrollarea.h"
+#include "tvwidgets/textfold.h"
+#include "tvwidgets/theme.h"
+#include "tvwidgets/tv.h"
+#include "tvwidgets/buttons.h"
+#include "tvwidgets/checks.h"
+#include "tvwidgets/datetime.h"
+#include "tvwidgets/display.h"
+#include "tvwidgets/layout.h"
+#include "tvwidgets/lineedit.h"
+#include "tvwidgets/spinbox.h"

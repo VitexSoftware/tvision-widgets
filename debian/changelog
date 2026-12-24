@@ -1,0 +1,8 @@
+tvision-widgets (0.1.0) unstable; urgency=medium
+
+  * Initial release: Qt-like widgets for Turbo Vision - combo boxes, popups,
+    drop-down and context menus, spin boxes, date and time editors, password
+    and search fields, check box and check list, progress bar, group box,
+    scroll area and layouts.
+
+ -- Vítězslav Dvořák <info@vitexsoftware.cz>  Thu, 24 Dec 2026 12:00:00 +0100

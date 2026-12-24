@@ -1,0 +1,11 @@
+build*/
+obj-*/
+debian/.debhelper/
+debian/*.substvars
+debian/*.debhelper*
+debian/debhelper-build-stamp
+debian/files
+debian/libtvision-widgets-dev/
+debian/tvision-widgets-l10n/
+debian/tvision-widgets-demo/
+debian/tmp/
