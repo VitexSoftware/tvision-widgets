@@ -19,10 +19,14 @@ Redmine (redmine-vitex): #387 umbrella, #388 stage 1.
 
 ## Next
 
-- abraflexi-tui cannot build in
-  Jenkins before 0.2 is in the apt repository.
+- Stage 3 done locally (2026-12-25), not pushed: abraflexi-tui, ishtaria-admin,
+  multiflexi-tui, mcprack-tui use the library.
 - Test abraflexi-tui against flexibee-dev spoje_net_s_r_o_ (never production).
-- Stage 3: ishtaria-admin, multiflexi-tui, mcprack-tui.
+- Gaps that keep local copies in the applications:
+  - ListView has no header row or horizontal scrollbar (SimpleListViewer).
+  - CheckList: the master box scrolls away, setItems() forgets the check marks
+    and the wheel moves the focus (mcprack-tui CheckList).
+  - AppButton differs from tvw::Button.
 - Stage 4: more widgets. Stage 5: Qt Designer .ui loader.
 
 ## 0.2.1
