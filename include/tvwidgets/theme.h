@@ -16,6 +16,8 @@ enum class Role {
     ListFocused,
     ListDisabled,
     Frame,
+    Pill,
+    PillFocused,
 };
 
 void setTheme(ThemeMode mode);

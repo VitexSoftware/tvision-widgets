@@ -15,4 +15,5 @@
 #include "tvwidgets/display.h"
 #include "tvwidgets/layout.h"
 #include "tvwidgets/lineedit.h"
+#include "tvwidgets/pillbox.h"
 #include "tvwidgets/spinbox.h"

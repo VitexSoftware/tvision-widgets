@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(tvision-widgets VERSION 0.2.1 LANGUAGES CXX)
+project(tvision-widgets VERSION 0.2.2 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -17,6 +17,7 @@ add_library(tvwidgets STATIC
     source/i18n.cpp
     source/layout.cpp
     source/lineedit.cpp
+    source/pillbox.cpp
     source/spinbox.cpp
     source/combobox.cpp
     source/listview.cpp

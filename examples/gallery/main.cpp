@@ -21,6 +21,7 @@ constexpr ushort cmOpenForm = 100;
 constexpr ushort cmOpenMore = 101;
 constexpr ushort cmNewItem = 102;
 constexpr ushort cmRemoveItem = 103;
+constexpr ushort cmOpenPills = 104;
 
 TMenuItem &itemMenu()
 {
@@ -174,6 +175,40 @@ public:
     }
 };
 
+class PillsDialog : public TDialog {
+public:
+    PillsDialog()
+        : TWindowInit(&TDialog::initFrame),
+          TDialog(TRect(0, 0, 70, 16), "Štítky")
+    {
+        options |= ofCentered;
+
+        auto *bar = new TScrollBar(TRect(66, 3, 67, 9));
+        insert(bar);
+        auto *topics = new tvw::PillBox(TRect(3, 3, 66, 9), bar);
+        std::vector<tvw::Item> items;
+        for (const char *name :
+             {"AI", "AbraFlexi", "Accounting", "Advance Payments", "All-time",
+              "Analytics", "Ansible", "Archive", "Automation", "Backup",
+              "Balance", "Bank", "Bank Account", "Banking", "Benchmark",
+              "Bulkmail", "CI", "CRM", "Cash", "Check", "Checker", "Compare",
+              "Config", "Confirmation", "Contracts", "Credit", "Csas", "DNS",
+              "Daily", "Debian", "Digest", "Discomp", "Document", "Domains"})
+            items.emplace_back(name);
+        topics->setItems(std::move(items));
+        topics->setSelectedData(
+            {"AI", "AbraFlexi", "Accounting", "Analytics", "Ansible",
+             "Archive", "Backup", "Banking", "CRM", "Contracts", "Debian"});
+        insert(new TLabel(TRect(2, 2, 20, 3), "~T~émata", topics));
+        insert(topics);
+
+        insert(new TButton(TRect(44, 12, 54, 14), "O~K~", cmOK, bfDefault));
+        insert(new TButton(TRect(56, 12, 66, 14), "Zavřít", cmCancel,
+                           bfNormal));
+        selectNext(False);
+    }
+};
+
 class Gallery : public TApplication {
 public:
     Gallery()
@@ -189,6 +224,7 @@ public:
             r, *new TStatusDef(0, 0xFFFF) +
                    *new TStatusItem("~F2~ Formulář", kbF2, cmOpenForm) +
                    *new TStatusItem("~F3~ Další", kbF3, cmOpenMore) +
+                   *new TStatusItem("~F4~ Štítky", kbF4, cmOpenPills) +
                    *new TStatusItem("~Alt-X~ Konec", kbAltX, cmQuit));
     }
 
@@ -201,6 +237,12 @@ public:
         } else if (event.what == evCommand &&
                    event.message.command == cmOpenMore) {
             auto *dialog = new MoreDialog();
+            deskTop->execView(dialog);
+            TObject::destroy(dialog);
+            clearEvent(event);
+        } else if (event.what == evCommand &&
+                   event.message.command == cmOpenPills) {
+            auto *dialog = new PillsDialog();
             deskTop->execView(dialog);
             TObject::destroy(dialog);
             clearEvent(event);

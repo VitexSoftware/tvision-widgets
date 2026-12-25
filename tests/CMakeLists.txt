@@ -3,6 +3,7 @@ include(GoogleTest)
 
 add_executable(tvwidgets-test
     combobox_test.cpp
+    pillbox_test.cpp
     popup_test.cpp
     scrollarea_test.cpp
     widgets_test.cpp

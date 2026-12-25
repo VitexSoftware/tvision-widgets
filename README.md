@@ -11,6 +11,7 @@ terminal applications: C++17, UTF-8 `std::string` texts, keyboard and mouse.
 | `DateEdit`, `TimeEdit`, `Calendar` | QDateEdit, QTimeEdit, QCalendarWidget |
 | `PasswordLine`, `SearchLine` | QLineEdit |
 | `CheckBox`, `CheckList` | QCheckBox, checkable QListWidget |
+| `PillBox` | multi selection shown as tags (selectize) |
 | `Button`, `ProgressBar`, `GroupBox` | QPushButton, QProgressBar, QGroupBox |
 | `ScrollArea` | QScrollArea |
 | `HBox`, `VBox`, `GridLayout`, `FormLayout` | Qt layouts |
@@ -59,6 +60,20 @@ Filters while typing; the items here come from a provider function.
 ### GroupBox, CheckBox, CheckList
 
 ![GroupBox with a CheckBox and a CheckList](docs/screenshots/checks.png)
+
+### PillBox
+
+Several chosen items as tags. Typing (or Enter, Space, Alt+Down) opens a
+filtered list of the remaining ones; a click on `×`, Delete or Backspace
+removes a tag. Rows that do not fit are scrolled.
+
+![PillBox with a scroll bar](docs/screenshots/pillbox.png)
+
+```cpp
+auto *topics = new tvw::PillBox(TRect(2, 2, 60, 6));
+topics->setItems({{"Bank", "1"}, {"Invoicing", "2"}});
+topics->setSelectedData({"2"}); // selectedData() reads them back
+```
 
 ### ProgressBar
 

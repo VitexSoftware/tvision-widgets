@@ -151,18 +151,18 @@ def save(name, top, left, height, width):
 
 
 class Gallery:
-    """A fresh gallery showing the form dialog (F2) or the second one (F3)."""
+    """A fresh gallery showing the form dialog (F2) or another one (F3, F4)."""
 
-    def __init__(self, more=False):
-        self.more = more
+    def __init__(self, dialog="F2"):
+        self.dialog = dialog
 
     def __enter__(self):
         tmux("new-session", "-d", "-s", "g", "-x", str(COLS), "-y", str(ROWS),
              f"LANG=cs_CZ.UTF-8 LC_ALL=cs_CZ.UTF-8 LANGUAGE=cs "
              f"TVWIDGETS_LOCALEDIR='{BUILD}/locale' '{BUILD}/tvwidgets-gallery'")
         time.sleep(1.5)
-        if self.more:
-            keys("Escape", "F3")
+        if self.dialog != "F2":
+            keys("Escape", self.dialog)
 
     def __exit__(self, *exc):
         tmux("kill-session", "-t", "g")
@@ -186,9 +186,9 @@ def main():
         save("editablecombobox", 4, 12, 18, 58)
 
     # The second dialog: its title row is 2, its left column 4.
-    with Gallery(more=True):
+    with Gallery("F3"):
         save("more", 2, 4, 21, 74)
-    with Gallery(more=True):
+    with Gallery("F3"):
         row, col = find("Počet")
         click(row, col + 12)
         keys("Up", "Up", "Up")
@@ -196,11 +196,11 @@ def main():
         click(row, col + 12)
         keys("Up")
         save("spinbox", 4, 6, 2, 36)
-    with Gallery(more=True):
+    with Gallery("F3"):
         row, col = find("Datum")
         click(row, find("▼")[1])
         save("dateedit", 4, 6, 14, 40)
-    with Gallery(more=True):
+    with Gallery("F3"):
         row, col = find("Heslo")
         click(row, col + 12)
         type_text("tajne-heslo")
@@ -208,21 +208,24 @@ def main():
         click(row, col)
         type_text("faktura")
         save("lineedit", 8, 6, 2, 36)
-    with Gallery(more=True):
+    with Gallery("F3"):
         row, col = find("Poznámka")
         click(row, col + 14, button=2)
         save("contextmenu", 9, 6, 8, 40)
-    with Gallery(more=True):
+    with Gallery("F3"):
         row, col = find("Akce")
         click(row, col)
         save("dropdownbutton", 16, 6, 7, 56)
-    with Gallery(more=True):
+    with Gallery("F3"):
         for label in ("Aktivní", "Faktury", "Sklad"):
             row, col = find(label)
             click(row, col - 3)
         save("checks", 4, 43, 10, 31)
-    with Gallery(more=True):
+    with Gallery("F3"):
         save("progressbar", 15, 6, 1, 68)
+    # The pill dialog: its title row is 3, its left column 5.
+    with Gallery("F4"):
+        save("pillbox", 5, 6, 8, 68)
 
 
 if __name__ == "__main__":
