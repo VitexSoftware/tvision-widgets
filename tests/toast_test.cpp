@@ -41,22 +41,24 @@ TEST(Toast, WrapsLongTextAtSpaces)
     EXPECT_EQ(Toast::show("", ToastKind::Info, 0)->size.y, 1);
 }
 
-TEST(Toast, OldestAreDroppedWhenTheScreenIsFull)
+// Hidden, not destroyed: show() may be called while the views are walked.
+TEST(Toast, OldestAreHiddenWhenTheScreenIsFull)
 {
     Screen screen;
-    for (int i = 0; i < 50; ++i)
+    Toast *first = Toast::show("0", ToastKind::Info, 0);
+    for (int i = 1; i < 50; ++i)
         Toast::show(std::to_string(i), ToastKind::Info, 0);
-    int count = 0, bottom = 0;
+    EXPECT_EQ(first->owner, &screen);
+    EXPECT_FALSE(first->state & sfVisible);
+    int bottom = 0;
     screen.forEach(
         [](TView *view, void *arg) {
             auto *out = static_cast<int *>(arg);
-            out[0] = std::max(out[0], view->origin.y + view->size.y);
+            if (view->state & sfVisible)
+                *out = std::max(*out, view->origin.y + view->size.y);
         },
         &bottom);
-    screen.forEach([](TView *, void *arg) { ++*static_cast<int *>(arg); },
-                   &count);
     EXPECT_LE(bottom, screen.size.y);
-    EXPECT_LT(count, 50);
 }
 
 TEST(Toast, AClickDismisses)

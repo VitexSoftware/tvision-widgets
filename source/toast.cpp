@@ -60,6 +60,7 @@ Toast::Toast(const TRect &bounds, std::vector<std::string> lines,
     : TView(bounds), lines_(std::move(lines)), kind_(kind)
 {
     eventMask |= evBroadcast;
+    growMode = gfGrowLoX | gfGrowHiX; // stays at the right edge
 }
 
 Toast *Toast::show(const std::string &text, ToastKind kind, int timeout)
@@ -103,7 +104,7 @@ void Toast::arrange(TGroup &host)
     while (toasts.size() > 1 && height() > host.size.y - kTop) {
         Toast *oldest = toasts.front();
         toasts.erase(toasts.begin());
-        TObject::destroy(oldest);
+        oldest->expire();
     }
     int y = kTop;
     for (Toast *toast : toasts) {
@@ -117,6 +118,17 @@ void Toast::arrange(TGroup &host)
             toast->setBounds(r);
         y += toast->size.y + 1;
     }
+}
+
+// Not destroyed here: arrange() runs while the host may be walking its views,
+// which survives only a view destroying itself. The hidden toast does that
+// when its timer fires.
+void Toast::expire()
+{
+    hide();
+    if (timer_)
+        killTimer(timer_);
+    timer_ = setTimer(1);
 }
 
 void Toast::dismiss()

@@ -40,6 +40,7 @@ private:
           ToastKind kind);
 
     static void arrange(TGroup &host);
+    void expire();
 
     std::vector<std::string> lines_;
     ToastKind kind_;
