@@ -1,3 +1,15 @@
+tvision-widgets (0.2.3) unstable; urgency=medium
+
+  * New widget TabWidget: pages under a row of tabs, chosen by mouse, arrows,
+    hot keys or Ctrl+PgUp/PgDn.
+  * New widget Field: a control with a hint and a validation message.
+  * New class Toast: non-modal messages in the top right corner.
+  * Hidden or disabled widgets no longer react to hot keys, and a dialog is
+    validated in tab order.
+  * The gallery shows the new widgets on F5 and F6.
+
+ -- Vítězslav Dvořák <info@vitexsoftware.cz>  Sat, 26 Dec 2026 01:39:39 +0100
+
 tvision-widgets (0.2.2) unstable; urgency=medium
 
   * New widget PillBox: multiple selection shown as removable tags, items

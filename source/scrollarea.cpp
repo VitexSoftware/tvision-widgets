@@ -77,9 +77,12 @@ TView *TabGroup::forwardPhase(TView::phaseType aPhase, TEvent &event)
     phase = aPhase;
     TView *user = nullptr;
     for (TView *view = first(); view && !user; view = view->nextView()) {
+        // Hidden or disabled widgets, like a page behind a tab, get nothing.
+        if (!(view->state & sfVisible) || (view->state & sfDisabled))
+            continue;
         if (auto *inner = dynamic_cast<TabContainer *>(view)) {
             user = inner->forwardPhase(aPhase, event);
-        } else if ((view->options & wanted) && !(view->state & sfDisabled)) {
+        } else if (view->options & wanted) {
             view->handleEvent(event);
             if (event.what == evNothing)
                 user = view;
@@ -95,13 +98,30 @@ void TabGroup::sizeLimits(TPoint &min, TPoint &max)
     max = TPoint{INT_MAX, INT_MAX};
 }
 
+Boolean TabGroup::valid(ushort command)
+{
+    // The focused widget only is asked before the focus leaves.
+    if (command == cmReleasedFocus || !last)
+        return TGroup::valid(command);
+    TView *view = last; // the oldest one
+    do {
+        if (!view->valid(command))
+            return False;
+        view = view->prev();
+    } while (view != last);
+    return True;
+}
+
 std::vector<TView *> TabGroup::tabOrder()
 {
     std::vector<TView *> views;
     forEach(
         [](TView *view, void *arg) {
+            // A group with nothing to focus, like an empty page, is skipped.
+            auto *group = dynamic_cast<TabGroup *>(view);
             if ((view->options & ofSelectable) &&
-                (view->state & sfVisible) && !(view->state & sfDisabled))
+                (view->state & sfVisible) && !(view->state & sfDisabled) &&
+                (!group || !group->tabOrder().empty()))
                 static_cast<std::vector<TView *> *>(arg)->push_back(view);
         },
         &views);

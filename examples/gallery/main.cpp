@@ -22,6 +22,8 @@ constexpr ushort cmOpenMore = 101;
 constexpr ushort cmNewItem = 102;
 constexpr ushort cmRemoveItem = 103;
 constexpr ushort cmOpenPills = 104;
+constexpr ushort cmOpenTabs = 105;
+constexpr ushort cmShowToasts = 106;
 
 TMenuItem &itemMenu()
 {
@@ -209,6 +211,49 @@ public:
     }
 };
 
+class TabsDialog : public TDialog {
+public:
+    TabsDialog()
+        : TWindowInit(&TDialog::initFrame),
+          TDialog(TRect(0, 0, 60, 17), "Záložky")
+    {
+        options |= ofCentered;
+
+        auto *tabs = new tvw::TabWidget(TRect(3, 2, 57, 12));
+
+        auto *general = new tvw::FormLayout(TRect(0, 0, 40, 8));
+        auto *name = new tvw::LineEdit(TRect(0, 0, 20, 1));
+        auto *required = new tvw::Field(TRect(0, 0, 30, 2), name);
+        required->setHint("Povinný údaj");
+        required->setValidator([name] {
+            return std::string(name->text().empty() ? "Vyplňte název" : "");
+        });
+        general->addRow("~N~ázev", required);
+        auto *date = new tvw::DateEdit(TRect(0, 0, 15, 1));
+        date->setDate(tvw::Date::today());
+        general->addRow("Plat~í~ od", date);
+        tabs->addTab("~O~becné", general);
+
+        auto *network = new tvw::FormLayout(TRect(0, 0, 40, 8));
+        network->addRow("Serve~r~", new tvw::LineEdit(TRect(0, 0, 20, 1)));
+        auto *port = new tvw::SpinBox(TRect(0, 0, 10, 1));
+        port->setRange(1, 65535);
+        port->setValue(443);
+        network->addRow("~P~ort", port);
+        tabs->addTab("~S~íť", network);
+
+        auto *rights = new tvw::CheckList(TRect(0, 0, 30, 6), nullptr, "Vše");
+        rights->setItems({{"Čtení", "r"}, {"Zápis", "w"}, {"Správa", "a"}});
+        tabs->addTab("O~p~rávnění", rights);
+        insert(tabs);
+
+        insert(new TButton(TRect(34, 14, 44, 16), "O~K~", cmOK, bfDefault));
+        insert(new TButton(TRect(46, 14, 56, 16), "Zavřít", cmCancel,
+                           bfNormal));
+        selectNext(False);
+    }
+};
+
 class Gallery : public TApplication {
 public:
     Gallery()
@@ -225,6 +270,8 @@ public:
                    *new TStatusItem("~F2~ Formulář", kbF2, cmOpenForm) +
                    *new TStatusItem("~F3~ Další", kbF3, cmOpenMore) +
                    *new TStatusItem("~F4~ Štítky", kbF4, cmOpenPills) +
+                   *new TStatusItem("~F5~ Záložky", kbF5, cmOpenTabs) +
+                   *new TStatusItem("~F6~ Hlášky", kbF6, cmShowToasts) +
                    *new TStatusItem("~Alt-X~ Konec", kbAltX, cmQuit));
     }
 
@@ -245,6 +292,22 @@ public:
             auto *dialog = new PillsDialog();
             deskTop->execView(dialog);
             TObject::destroy(dialog);
+            clearEvent(event);
+        } else if (event.what == evCommand &&
+                   event.message.command == cmOpenTabs) {
+            auto *dialog = new TabsDialog();
+            deskTop->execView(dialog);
+            TObject::destroy(dialog);
+            clearEvent(event);
+        } else if (event.what == evCommand &&
+                   event.message.command == cmShowToasts) {
+            using tvw::Toast;
+            using tvw::ToastKind;
+            Toast::show("Synchronizace spuštěna");
+            Toast::show("Faktura byla uložena", ToastKind::Success);
+            Toast::show("Platnost certifikátu vyprší za tři dny, "
+                        "nezapomeňte ho obnovit.", ToastKind::Warning);
+            Toast::show("Server neodpovídá", ToastKind::Error);
             clearEvent(event);
         }
     }

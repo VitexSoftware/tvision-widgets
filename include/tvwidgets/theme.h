@@ -18,6 +18,15 @@ enum class Role {
     Frame,
     Pill,
     PillFocused,
+    Tab,
+    TabCurrent,
+    TabFocused,
+    Hint,
+    Error,
+    ToastInfo,
+    ToastSuccess,
+    ToastWarning,
+    ToastError,
 };
 
 void setTheme(ThemeMode mode);

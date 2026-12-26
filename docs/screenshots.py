@@ -151,7 +151,7 @@ def save(name, top, left, height, width):
 
 
 class Gallery:
-    """A fresh gallery showing the form dialog (F2) or another one (F3, F4)."""
+    """A fresh gallery showing the form dialog (F2) or another one (F3, F4, F5)."""
 
     def __init__(self, dialog="F2"):
         self.dialog = dialog
@@ -226,6 +226,15 @@ def main():
     # The pill dialog: its title row is 3, its left column 5.
     with Gallery("F4"):
         save("pillbox", 5, 6, 8, 68)
+    # The tab dialog: its title row is 3, its left column 10.
+    with Gallery("F5"):
+        save("tabwidget", 3, 10, 17, 60)
+    with Gallery("F5"):
+        keys("Enter")  # OK is refused while the name is empty
+        save("field", 8, 13, 2, 54)
+    # Toasts appear over the desktop; they last a few seconds.
+    with Gallery("F6"):
+        save("toast", 1, 36, 10, 44)
 
 
 if __name__ == "__main__":

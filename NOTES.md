@@ -17,6 +17,12 @@ Redmine (redmine-vitex): #387 umbrella, #388 stage 1.
   header row, Theme has no dialog palette. abraflexi-tui therefore keeps
   SimpleListViewer, WindowColors and AppButton.
 
+- 0.2.3 (vitex#406, widgets inspired by Bootstrap 6): TabWidget, Field with
+  validation, Toast. Hidden or disabled views no longer get hot keys in a
+  TabGroup; TabGroup::valid() asks its children in tab order.
+- Toasts cannot be clicked while a dialog runs modally. Scrolling of
+  overflowing tabs has no test.
+
 ## Next
 
 - Stage 3 done locally (2026-12-25), not pushed: abraflexi-tui, ishtaria-admin,

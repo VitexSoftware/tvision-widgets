@@ -36,6 +36,8 @@ public:
     void handleEvent(TEvent &event) override;
     void setState(ushort aState, Boolean enable) override;
     void sizeLimits(TPoint &min, TPoint &max) override;
+    // Asks the widgets in tab order, so the first invalid one is reported.
+    Boolean valid(ushort command) override;
     void enter(bool forward) override;
     TView *forwardPhase(TView::phaseType phase, TEvent &event) override;
 

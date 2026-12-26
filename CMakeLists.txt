@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(tvision-widgets VERSION 0.2.2 LANGUAGES CXX)
+project(tvision-widgets VERSION 0.2.3 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -14,17 +14,20 @@ add_library(tvwidgets STATIC
     source/checks.cpp
     source/datetime.cpp
     source/display.cpp
+    source/field.cpp
     source/i18n.cpp
     source/layout.cpp
     source/lineedit.cpp
     source/pillbox.cpp
     source/spinbox.cpp
+    source/tabs.cpp
     source/combobox.cpp
     source/listview.cpp
     source/popup.cpp
     source/scrollarea.cpp
     source/textfold.cpp
     source/theme.cpp
+    source/toast.cpp
 )
 add_library(tvwidgets::tvwidgets ALIAS tvwidgets)
 target_include_directories(tvwidgets PUBLIC
